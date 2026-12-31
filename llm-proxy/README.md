@@ -7,6 +7,8 @@ A test of one proxy: public certificate logs. Most public HTTPS sites leave a da
 | `fetch.py` | Gets hostnames from the public crt.sh database |
 | `sort_owners.py` | Sorts domains by type of owner |
 | `summary.py` | Prints the counts |
+| `build_chart.py`, `chart_template.html` | Build the chart page, `../self-hosted-ai.html` |
+| `slice_counts.csv` | Totals behind the chart |
 | `data/` | Results; kept out of git because it lists private people's domains |
 
 ## Limits
