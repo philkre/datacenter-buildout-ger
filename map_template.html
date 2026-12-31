@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>German data centre capacity</title>
+<meta name="claude:search" content="Interactive bubble map of Germany's published data centres by postcode. Each circle shows the grid connection reserved, with an inner circle for the power used on average. Buttons show commercial operators, companies' own sites or the public sector and research. Includes a Frankfurt close-up, a top-twelve ranking and a searchable table of every postcode.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#0d1c24);--land:light-dark(#fbfbf2,#1b3039);--line:light-dark(#a8551b,#c98a5c);--ink:light-dark(#13242e,#eef4f2);--soft:light-dark(#455963,#adc0c7);--used:var(--g0);--g0:light-dark(#d6127e,#f0479f);--g1:light-dark(#1668c4,#4a94e6);--g2:light-dark(#8a6a00,#b98a10)}
+.g0{--used:var(--g0)}.g1{--used:var(--g1)}.g2{--used:var(--g2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(32px,4.4vw,46px);line-height:1.05;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;margin:0 0 6px}p{margin:0 0 14px;max-width:66ch}small,.soft{color:var(--soft);font-size:14px}
+.wrap{max-width:1240px;margin:auto;padding:28px 20px}
+circle.b{fill:var(--used);fill-opacity:.16;stroke:var(--used);stroke-width:1.2;cursor:pointer}
+circle.u{fill:var(--used);pointer-events:none}
+circle.x{fill:var(--land);stroke:var(--ink);stroke-width:1.4;stroke-dasharray:2 2;cursor:pointer}
+circle:focus{outline:none;stroke:var(--ink);stroke-width:3}
+svg{display:block;width:100%}svg text{fill:var(--ink);font:600 13px Overpass,sans-serif;paint-order:stroke;stroke:var(--land);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px}
+#de{height:min(860px,120vw)}#ffm{height:330px;background:var(--land);border:1px solid var(--line)}
+.pick{display:grid;gap:6px;border:0;padding:0;margin:0 0 18px}.pick legend{font-weight:600;padding:0 0 6px}.pick label{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 12px;border:1px solid var(--soft);background:var(--land);cursor:pointer}.pick label:has(:checked){outline:3px solid var(--ink);outline-offset:-1px}.pick label:has(:focus-visible){outline:3px solid var(--used)}.pick input{position:absolute;opacity:0;width:1px;min-height:0;height:1px}.pick i{width:16px;height:16px;border-radius:50%;background:var(--used);flex:none}.pick span{margin-inline-start:auto;font-size:14px;color:var(--soft);white-space:nowrap}
+.key{--used:var(--soft);display:grid;gap:6px;margin:0 0 20px}.key div{display:flex;gap:10px;align-items:center}.key svg{width:34px;height:34px;flex:none}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.panel{order:-1}}
+#tip{position:fixed;z-index:9;max-width:320px;background:var(--ink);color:var(--sea);padding:10px 12px;font-size:14px;line-height:1.4;pointer-events:none;display:none}
+#tip b{display:block}
+</style>
+<main class="wrap"><div class="top">
+<svg id="de" role="group" aria-label="Map of Germany with one circle per postcode"></svg>
+<div class="panel"><h1 id="title"></h1>
+<p id="lead"></p>
+<fieldset class="pick" id="pick"><legend>Who runs them</legend></fieldset>
+<div class="key">
+<div><svg viewBox="0 0 34 34" aria-hidden="true"><circle class="b" cx="17" cy="17" r="15"/></svg><span>Grid connection reserved in the postcode</span></div>
+<div><svg viewBox="0 0 34 34" aria-hidden="true"><circle class="u" cx="17" cy="17" r="8"/></svg><span>Power used on average in 2025, same scale</span></div>
+<div><svg viewBox="0 0 34 34" aria-hidden="true"><circle class="x" cx="17" cy="17" r="5"/></svg><span>Capacity withheld or not usable</span></div></div>
+<h2>Around Frankfurt</h2><p class="soft">Same circle scale, closer in. Hover, tap or tab to a circle for its sites.</p>
+<svg id="ffm" role="group" aria-label="Close-up of the Frankfurt area"></svg></div></div></main>
+<style>
+.low{background:var(--land)}.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 11em;gap:12px;align-items:center;padding:5px 0}
+.bar{height:16px;position:relative;background:color-mix(in srgb,var(--used) 22%,transparent)}.bar i{position:absolute;inset:0 auto 0 0;background:var(--used)}
+.row span:last-child{white-space:nowrap;text-align:end;font-variant-numeric:tabular-nums}.row span:first-child{overflow-wrap:anywhere}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) auto}.row .track{grid-column:1/-1;order:3}}
+input{font:16px Overpass,sans-serif;min-height:44px;width:100%;max-width:420px;padding:8px 12px;border:1px solid var(--soft);background:var(--land);color:var(--ink)}
+input:focus-visible{outline:3px solid var(--used)}
+.scroll{overflow:auto;max-height:520px;margin-top:14px}table{border-collapse:collapse;width:100%;font-size:15px}th{position:sticky;top:0;background:var(--land);text-align:start}
+th,td{padding:7px 10px 7px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent);vertical-align:top}.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.low section{margin-bottom:44px}.low section:last-child{margin:0}
+</style>
+<div class="low"><div class="wrap">
+<section><h2>The three groups leave similar shares unused</h2><p class="soft">Full bar: connection reserved. Solid part: average use. Sites with no usable capacity are left out of the bars.</p><div id="grp"></div><p id="gnote" style="margin-top:12px"></p></section>
+<section><h2>Twelve postcodes with the largest connections<span id="tn"></span></h2><p class="soft">Full bar: connection reserved. Solid part: average use.</p><div id="top"></div></section>
+<section><h2>Every postcode</h2><label for="q">Search by postcode, operator or site</label><br><input id="q" type="search" autocomplete="off">
+<div class="scroll" tabindex="0" role="region" aria-label="Table of postcodes"><table><thead><tr><th>Postcode</th><th>Operators and group</th><th class="n">Sites</th><th class="n">Reserved MW</th><th class="n">Used MW</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+<section><h2>How to read this</h2>
+<p>The register lists 325 sites that chose to publish here. Its own statistics count 488, and several of the largest cloud firms do not appear, so blank areas are not proof that nothing is there.</p>
+<p>Reserved power that goes unused is not all waste: operators keep spare capacity for safety, and new sites fill up over years. Average use is yearly electricity divided by 8,760 hours; peaks are higher.</p>
+<p>The register does not say what kind of operator runs each site, so the groups are our own. Commercial operators sell space, hosting, cloud or IT services to outside customers. Own use covers companies running their own systems and products, including IT arms and cooperatives. Public covers government, universities, research and public broadcasters. <span id="bnote"></span></p>
+<p>A postcode with more than one group takes the colour of the group with the largest connection there. Choose a group to see it alone.</p>
+<p>Circles sit at the centre of a postcode, not at the building. <span id="approx"></span> Reported figures are unchecked.</p>
+<small>Sources: <a href="https://rechenzentrumsregister.bund.de/de/annual-reports/" style="color:inherit">RZReg</a>, reporting year 2025, downloaded 30 December 2026. Postcode centres: WZB. Outlines: Natural Earth.</small></section>
+</div></div><div id="tip" role="status"></div>
+<script>{
+const P=/*POINTS*/[],S=/*STATES*/[];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const f=n=>(n/1000).toLocaleString('en-GB',{minimumFractionDigits:1,maximumFractionDigits:1});
+const G=['Commercial operators','Companies, own use','Public sector and research'];
+const ALL=P.map(p=>({...p})),sum=(a,i)=>a.reduce((t,s)=>t+s[i],0);let V=[],pick=-1;
+function view(){V=ALL.map(p=>{const S=p.sites.filter(s=>pick<0||s[7]===pick),k=S.filter(s=>s[2]!==null),by=G.map((_,g)=>sum(k.filter(s=>s[7]===g),2));
+  return{...p,sites:S,cap:sum(k,2),use:sum(k,4),g:pick<0?(k.length?by.indexOf(Math.max(...by)):S[0]?.[7]):pick,ops:[...new Map([...S].sort((a,b)=>(b[2]||0)-(a[2]||0)).map(s=>[s[0],s[7]]))]}}).filter(p=>p.sites.length).sort((a,b)=>b.cap-a.cap)}
+const every=ALL.flatMap(p=>p.sites),ok=every.filter(s=>s[2]!==null),cap=sum(ok,2),use=sum(ok,4);
+$('title').textContent=`Data centres use ${Math.round(100*use/cap)}% of the power they reserve`;
+$('lead').textContent=`${ok.length} German sites hold grid connections of ${Math.round(cap/1000)} MW and draw ${Math.round(use/1000)} MW on average. Another ${every.length-ok.length} give no usable capacity.`;
+const T=G.map((n,g)=>{const a=every.filter(s=>s[7]===g),k=a.filter(s=>s[2]!==null);return{n,g,all:a.length,cap:sum(k,2),use:sum(k,4)}});
+$('pick').insertAdjacentHTML('beforeend',[{n:'All operators',g:-1,all:every.length},...T].map(t=>`<label class="g${t.g}"><input type="radio" name="who" id="who${t.g+1}" value="${t.g}"${t.g<0?' checked':''}>${t.g<0?'':'<i></i>'}${t.n}<span>${t.all} sites</span></label>`).join(''));
+const TM=Math.max(...T.map(t=>t.cap));
+$('grp').innerHTML=T.map(t=>`<div class="row g${t.g}"><span><b>${t.n}</b></span><div class="track"><div class="bar" style="width:${100*t.cap/TM}%"><i style="width:${100*t.use/t.cap}%"></i></div></div><span>${Math.round(t.cap/1000)} MW, ${Math.round(100*t.use/t.cap)}% used</span></div>`).join('');
+$('gnote').textContent=`Commercial operators hold ${Math.round(100*T[0].cap/cap)}% of the reserved power with ${Math.round(100*T[0].all/every.length)}% of the sites.`;
+const bl=every.filter(s=>s[8]);$('bnote').textContent=`${new Set(bl.map(s=>s[0])).size} operators with ${bl.length} sites are borderline, such as SAP, Vodafone and DATEV, and could fairly be placed elsewhere.`;
+const ap=ALL.filter(p=>p.approx).length;$('approx').textContent=`${ap} company-only postcodes have no area of their own and are placed at the nearest postcode number.`;
+const NAMES={'65933':'Frankfurt','14974':'Ludwigsfelde','39221':'Biere','08223':'Falkenstein','68789':'St. Leon-Rot','85748':'Garching','90431':'Nuremberg','40885':'Ratingen','48163':'Münster','38436':'Wolfsburg'};
+const CLOSE={'65933':'Frankfurt-West','65474':'Bischofsheim','63067':'Offenbach','60437':'Frankfurt-North'};
+const SIDE={'39221':1,'14974':1,'38436':-1,'63067':-1,'85748':-1,'65474':1};// -1 above, 1 below, 0 right of the circle
+const R=w=>Math.max(.55,Math.min(1,w/620));
+function draw(id,box,names){const el=$(id),W=el.clientWidth,H=el.clientHeight;if(!W)return;
+ const m=y=>Math.log(Math.tan(Math.PI/4+y*Math.PI/360))*180/Math.PI,[x0,y0,x1,y1]=box,k=Math.min(W/(x1-x0),H/(m(y1)-m(y0)));
+ const X=x=>W/2+(x-(x0+x1)/2)*k,Y=y=>H/2-(m(y)-(m(y0)+m(y1))/2)*k,q=.15*R($('de').clientWidth),r=v=>Math.sqrt(v)*q;
+ let h=`<path d="${S.map(s=>'M'+s.map(c=>X(c[0]).toFixed(1)+' '+Y(c[1]).toFixed(1)).join('L')+'Z').join('')}" fill="var(--land)" stroke="var(--line)" stroke-width=".8" stroke-opacity=".6"/>`,t='';
+ V.forEach((p,i)=>{const x=X(p.lng),y=Y(p.lat);if(x<-40||y<-40||x>W+40||y>H+40)return;const a=`cx="${x.toFixed(1)}" cy="${y.toFixed(1)}"`,l=`data-i="${i}" tabindex="0" role="img" aria-label="${p.plz}: ${p.cap?f(p.cap)+' MW reserved, '+f(p.use)+' MW used':'capacity unknown'}"`;
+  h+=p.cap?`<circle class="b g${p.g}" ${a} r="${Math.max(3,r(p.cap)).toFixed(1)}" ${l}/><circle class="u g${p.g}" ${a} r="${Math.max(1,r(p.use)).toFixed(1)}"/>`:`<circle class="x" ${a} r="4.5" ${l}/>`;
+  if(names[p.plz]&&p.cap>5000){const d=p.plz==='65933'&&id==='ffm'?1:SIDE[p.plz]||0,g=r(p.cap);t+=`<text x="${(d?x:x+g+5).toFixed(1)}" y="${(d?y+d*(g+(d>0?15:5)):y+4).toFixed(1)}" text-anchor="${d?'middle':'start'}">${names[p.plz]}</text>`}});
+ el.innerHTML=h+t}
+const all=()=>{draw('de',[5.8,47.2,15.1,55.1],NAMES);draw('ffm',[8.2,49.93,8.95,50.25],CLOSE)};
+const ro=new ResizeObserver(all);ro.observe($('de'));
+const tip=$('tip');
+function show(e){const c=e.target.closest?.('circle[data-i]');if(!c){tip.style.display='none';return}const p=V[c.dataset.i],b=c.getBoundingClientRect();
+ const top=[...p.sites].sort((a,z)=>(z[2]||0)-(a[2]||0));
+ tip.innerHTML=`<b>${p.plz}${p.cap?`: ${f(p.cap)} MW reserved, ${f(p.use)} MW used`:': capacity not usable'}</b>`+top.slice(0,5).map(s=>`${esc(s[0])}, ${esc(s[1])}: ${s[2]?f(s[2])+' MW':'no capacity given'}${s[6]?' (doubtful entry)':''}. <em>${G[s[7]]}${s[8]?', borderline':''}</em>`).join('<br>')+(top.length>5?`<br>and ${top.length-5} more`:'');
+ tip.style.display='block';const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,b.left+b.width/2-w/2))+'px';tip.style.top=(b.top-h-8>8?b.top-h-8:Math.min(innerHeight-h-8,b.bottom+8))+'px'}
+for(const id of['de','ffm'])for(const v of['pointerover','focusin','click'])$(id).addEventListener(v,show);
+for(const v of['scroll','keydown'])addEventListener(v,e=>{if(v==='scroll'||e.key==='Escape')tip.style.display='none'},{passive:true});
+for(const id of['de','ffm'])$(id).addEventListener('pointerleave',()=>tip.style.display='none');
+const top12=()=>{const M=V[0].cap;$('tn').textContent=pick<0?'':': '+G[pick].toLowerCase();$('top').innerHTML=V.filter(p=>p.cap).slice(0,12).map(p=>`<div class="row g${p.g}"><span><b>${p.plz}</b> ${esc(p.ops[0][0].replace(/ \(.*/,''))}${p.ops.length>1?` +${p.ops.length-1}`:''}</span><div class="track"><div class="bar" style="width:${100*p.cap/M}%"><i style="width:${Math.min(100,100*p.use/p.cap)}%"></i></div></div><span>${f(p.cap)} MW, ${Math.round(100*p.use/p.cap)}% used</span></div>`).join('')};
+const table=()=>{const q=$('q').value.trim().toLowerCase();const r=V.filter(p=>!q||(p.plz+' '+p.sites.map(s=>s[0]+' '+s[1]).join(' ')).toLowerCase().includes(q));
+ $('tb').innerHTML=r.map(p=>`<tr><td>${p.plz}</td><td>${p.ops.map(o=>`${esc(o[0])} <small>(${G[o[1]].toLowerCase()})</small>`).join(', ')}</td><td class="n">${p.sites.length}</td><td class="n">${p.cap?f(p.cap):'n/a'}</td><td class="n">${p.cap?f(p.use):'n/a'}</td></tr>`).join('')||'<tr><td colspan="5">No match. Try a shorter search.</td></tr>'};
+$('q').addEventListener('input',table);
+const refresh=()=>{view();all();top12();table();tip.style.display='none'};
+$('pick').addEventListener('change',e=>{pick=+e.target.value;refresh()});refresh();
+window.claude?.hot?.snapshot?.(()=>({pick,q:$('q').value}));
+window.claude?.hot?.ready?.(d=>{if(d?.q||d?.pick>=0){pick=d.pick??-1;$('who'+(pick+1)).checked=true;$('q').value=d.q||'';refresh()}});
+}</script></body></html>

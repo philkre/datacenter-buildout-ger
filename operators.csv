@@ -1,0 +1,171 @@
+operator,group,borderline,reason
+1&1 Versatel GmbH,pro,yes,Telecom firm: mix of own network and customer space
+ACO Ahlmann SE & Co. KG,own,no,
+AE Technology Services Stuttgart GmbH,pro,no,
+AIRBUS HELICOPTERS DEUTSCHLAND GmbH,own,no,
+AM GmbH,pro,no,
+AUDI AG,own,no,
+Advanced Mask Technology Center GmbH & Co. KG,own,no,
+Airbus Defence and Space GmbH,own,no,
+Airbus Operations GmbH,own,no,
+Aleph Alpha GmbH,own,yes,"AI company: runs its own models, but sells them to customers"
+Amadeus GmbH,own,yes,"Runs its own travel booking software, used by outside customers"
+Arvato Systems GmbH,pro,yes,"IT arm of Bertelsmann, also sells to others"
+AtlasEdge Technology Services NRW GmbH,pro,no,
+Atlasedge Technology Services SH GmbH,pro,no,
+Atos Information Technology GmbH,pro,no,
+Atruvia AG,own,yes,IT provider owned by the cooperative banks it serves
+BASF Digital Solutions GmbH,own,no,
+BT (Germany) GmbH & Co. oHG,pro,yes,Telecom firm: mix of own network and customer space
+Bausparkasse Schwäbisch Hall AG,own,no,
+"Bayerischer Rundfunk, Anstalt öffentlichen Rechts",public,no,
+Berufsgenossenschaft Holz und Metall,public,no,
+Bundesagentur für Arbeit,public,no,
+Bundesdruckerei GmbH,public,yes,State-owned company with commercial products
+Charité - Universitätsmedizin Berlin,public,no,
+Claranet GmbH,pro,no,
+Colt Data Centre Services Germany GmbH,pro,no,
+Commerzbank AG,own,no,
+Contabo GmbH,pro,no,
+DATEV e.G.,own,yes,Cooperative: runs its own software for member tax advisers
+DC-Datacenter-Group GmbH,pro,yes,Specialist running sites named after Telefonica
+DCC Duisburg CityCom GmbH,pro,yes,City-owned telecom firm selling data centre space
+DOKOM Gesellschaft für Telekommunikation mbH,pro,no,
+DVZ Datenverarbeitungszentrum Mecklenburg-Vorpommern,public,no,
+"DWD, Deutscher Wetterdienst",public,no,
+Debeka Krankenversicherungsverein auf Gegenseitigkeit,own,no,
+Demando GmbH,pro,yes,Municipal utility IT company; customer mix assumed
+Deutsches Elektronen-Synchrotron DESY,public,no,
+Deutsches Klimarechenzentrum GmbH,public,no,
+Dirk Rossmann GmbH,own,no,
+Dr. Ing. h.c. F. Porsche AG,own,no,
+EDEKA IT Stiftung & Co. OHG,own,no,
+EWE TEL GmbH,pro,yes,Telecom firm: mix of own network and customer space
+EdgeconneX,pro,no,
+EnBW Energie Baden-Württemberg AG,own,no,
+Energieversorgung Filstal GmbH & Co. KG,pro,yes,Utility; data centre assumed to be rented to customers
+Engie Deutschland GmbH,public,yes,Runs a site owned by the Bundesbank; user assumed
+Finanz Informatik Technologie Service GmbH & Co. KG,pro,yes,"Owned by the savings bank group, sells IT services to banks"
+Forschungszentrum Jülich GmbH,public,no,
+Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,public,no,
+Friedrich-Alexander-Universität Erlangen-Nürnberg,public,no,
+Fujitsu Technology Solutions GmbH,pro,no,
+GDV Dienstleistungs-GmbH,own,yes,IT service company of the insurance industry association
+GELSEN-NET Kommunikationsgesellschaft mbH,pro,no,
+GLASFASER RUHR GmbH & Co. KG,pro,no,
+GRASS-MERKUR GmbH CO KG,pro,no,
+GSI Helmholtzzentrum für Schwerionenforschung GmbH,public,no,
+Gesellschaft für wissenschaftliche Datenverarbeitung mbH Göttingen (GWDG),public,no,
+Gisa GmbH,pro,yes,IT provider with energy-sector roots; customer mix assumed
+HUK-COBURG VVaG,own,no,
+Hamburger Energienetzte GmbH,own,no,
+Hasso-Plattner-Institut für Digital Engineering gGmbH,public,no,
+"Helmholtz-Zentrum Potsdam, Deutsches Geoforschungszentrum",public,no,
+Hessische Zentrale für Datenverarbeitung HZD,public,no,
+Hetzner Online GmbH,pro,no,
+IBM Research & Develpoment GmbH,own,no,
+IN-Campus GmbH,own,yes,Site company in Ingolstadt linked to Audi; main user assumed
+INNEXIS Marburg GmbH,pro,yes,Runs an industrial park and sells data centre space there
+IPHH Internet Port Hamburg GmbH,pro,no,
+IT Baden-Württemberg (BITBW),public,no,
+ITENOS GmbH,pro,no,
+Iron Mountain (Deutschland) Data Centre 2 GmbH,pro,no,
+Karlsruher Institut für Technologie,public,no,
+KfW,public,yes,State-owned bank
+Komm.ONE AöR,public,no,
+Kyndryl Deutschland GmbH,pro,no,
+KÜS Data GmbH,pro,no,
+LEITWERK Rechenzentren Appenweier GmbH,pro,no,
+LEW TelNet GmbH,pro,no,
+LISA DRÄXLMAIER GmbH,own,no,
+Landeshauptstadt München -it@M-,public,no,
+Leibniz Rechenzentrum der Bayerischen Akademie der Wissenschaften,public,no,
+Leibniz Universität IT Services,public,no,
+M-net Telekommunikations GmBH,pro,yes,Telecom firm: mix of own network and customer space
+MAN Truck & Bus SE,own,no,
+MK Netzdienste GmbH & Co. KG,pro,no,
+MTU Aero Engines AG,own,no,
+Max Planck Computing and Data Facility,public,no,
+"Max-Planck-Institut für Gravitationsphysik, AEI",public,no,
+Max-Planck-Institut für Informatik,public,no,
+Max-Planck-Institut für Intelligente Systeme,public,no,
+Max-Planck-Institut für Neurobiologie des Verhaltens – caesar,public,no,
+Max-Planck-Institut für Physik komplexer Systeme,public,no,
+Max-Planck-Institut für Softwaresysteme in Kaiserslautern,public,no,
+Max-Planck-Institut für Softwaresysteme in Saarbrücken,public,no,
+Max-Planck-Institut für die Physik des Lichts,public,no,
+Mercedes-Benz AG,own,no,
+Mercedes-Benz Group AG,own,no,
+Merck KGaA,own,no,
+Mittwald CM Service GmbH & Co. KG,pro,no,
+NTT DATA Business Solutions Global Managed Services GmbH,pro,no,
+Net-Build Datacenter GmbH,pro,no,
+Nokia Solutions and Networks GmbH & Co. KG,own,no,
+NorthC Deutschland GMBH,pro,no,
+ODN OnlineDienst Nordbayern GmbH & Co. KG,pro,no,
+OEDIV Oetker Daten- und Informationsverarbeitung KG,pro,yes,"IT arm of the Oetker group, also sells to others"
+"Oberfinanzdirektion Baden-Württemberg, Landeszentrum für Datenverarbeitung",public,no,
+Open Grid Europe GmbH,own,no,
+Ostfalia Hochschule für angewandte Wissenschaften - Hochschule Braunschweig/Wolfenbüttel,public,no,
+PCK Raffinerie GmbH,own,no,
+PENTA Hamburg GmbH,pro,no,
+PFALZKOM GmbH,pro,no,
+Penta Datacenter Holding B.V.,pro,no,
+Portus Data Centers Muenchen GmbH,pro,no,
+Potsdam-Institut für Klimafolgenforschung e.V.,public,no,
+REWE digital GmbH,own,no,
+RheinEnergie AG,own,yes,Utility; may also rent space to others
+Rheinisch-Westfälische Technische Hochschule (RWTH) Aachen,public,no,
+Robert Bosch GmbH,own,no,
+Rohde & Schwarz Immobilienmanagement GmbH,own,no,
+SAP SE,own,yes,Mix of internal use and cloud software sold to customers
+SDC FKQ Services GmbH (Handelnd für den Betreiber / ohne Anerkennung einer eigenen Betreibereigenschaft),pro,yes,Acts for an operator it does not name; end user unknown
+Siemens AG,own,no,
+Staatsbetrieb Sächsisches Immobilien- und Baumanagement,public,no,
+Stadt Köln Amt 12 Digitalisierung und Informationstechnik,public,no,
+Stadtwerke Bielefeld GmbH,pro,yes,Utility; data centre assumed to be rented to customers
+Stadtwerke Herne AG,pro,yes,Utility; data centre assumed to be rented to customers
+T-Systems International GmbH,pro,no,
+TUI InfoTec GmbH,own,yes,IT arm of the TUI group; may have outside customers
+TWL KOM GmbH,pro,no,
+TechniData TCC Products GmbH,pro,no,
+Technische Universität Berlin,public,no,
+Technische Universität Darmstadt,public,no,
+Technische Universität Ilmenau,public,no,
+Technische Unversität Dortmund,public,no,
+TelemaxX,pro,no,
+Thüringer Landesrechenzentrum,public,no,
+Thüringer Netkom GmbH,pro,no,
+UNIVERSITÄT SIEGEN,public,no,
+Universität Bielefeld,public,no,
+"Universität Bremen, Dez. 8-BI",public,no,
+Universität Münster,public,no,
+Universität Osnabrück,public,no,
+Universität Paderborn,public,no,
+Universität Regensburg,public,no,
+Universität Stuttgart,public,no,
+Universität zu Köln,public,no,
+Vantage Data Centers Germany GmbH,pro,no,
+Vodafone GmbH,own,yes,"Runs its own network, but has also sold hosting"
+Vodafone Group Services GmbH,own,yes,Group IT arm of Vodafone
+Volim Volkswagen Immobilien Vermietgesellschaft für VW-/Audi-Händlerbetriebe mbH,own,no,
+Volkswagen AG,own,no,
+W&W Service GmbH,own,no,
+WDR mediagroup GmbH,public,yes,Commercial subsidiary of a public broadcaster
+Westdeutscher Rundfunk Köln,public,no,
+Yondr Germany GmbH,pro,no,
+ZF Friedrichshafen AG,own,no,
+ecotel communication ag,pro,yes,Telecom firm: mix of own network and customer space
+ekom21 - KGRZ Hessen,public,no,
+envia TEL GmbH,pro,no,
+firstcolo Datacenters GmbH,pro,no,
+maincubes FRA02 Immobilien GmbH & Co. KG,pro,no,
+maincubes one GmbH,pro,no,
+nexspace TradeCo I GmbH,pro,no,
+noris network AG,pro,no,
+operational services GmbH & Co. KG,pro,no,
+plusserver GmbH,pro,no,
+q.beyond AG,pro,no,
+regio iT GmbH,public,yes,"Municipal IT company, mainly public customers"
+synaforce GmbH,pro,no,
+tal.de GmbH,pro,no,
