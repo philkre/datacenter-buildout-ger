@@ -6,7 +6,9 @@ Needs, beside this script: rechenzentren_clean.csv, map_template.html,
 operators.csv           operator groups, sorted by hand: edit it to move one
 geo/plz_geocoord.csv    postcode centres, WZB (Apache 2.0)
 geo/states.json         state outlines, Natural Earth (public domain)
+font/overpass-latin.woff2   embedded, so the map loads nothing from other servers
 """
+import base64
 import csv
 import json
 from collections import defaultdict
@@ -56,6 +58,8 @@ def main():
     dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     html = html.replace("/*POINTS*/[]", dump(points))
     html = html.replace("/*STATES*/[]", dump(json.loads((HERE / "geo/states.json").read_text())))
+    font = (HERE / "font/overpass-latin.woff2").read_bytes()
+    html = html.replace("/*FONT*/", base64.b64encode(font).decode("ascii"))
     (HERE / "map.html").write_text(html, encoding="utf-8")
     print(f"{len(points)} postcodes, {len(body)} sites, "
           f"{sum(p['approx'] for p in points)} postcodes placed at a neighbour")

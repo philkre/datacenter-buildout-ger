@@ -30,6 +30,7 @@ Open `map.html` in a browser. It is one file and needs no server.
 | `build_map.py`, `map_template.html` | Build the map |
 | `map.html` | The finished map; do not edit, it is overwritten |
 | `geo/` | Postcode centres and state outlines |
+| `font/` | Overpass font, embedded in the map |
 
 ## Rebuild
 
@@ -54,3 +55,4 @@ For a new reporting year:
 - Data: [Energieeffizienzregister für Rechenzentren (RZReg)](https://rechenzentrumsregister.bund.de/de/annual-reports/), downloaded 30 December 2026
 - Postcode centres: [plz_geocoord](https://github.com/WZBSocialScienceCenter/plz_geocoord), WZB, Apache 2.0 (`geo/LICENSE-plz_geocoord.txt`)
 - State outlines: [Natural Earth](https://www.naturalearthdata.com/), public domain, simplified
+- Font: [Overpass](https://github.com/RedHatOfficial/Overpass), SIL Open Font License 1.1 (`font/LICENSE-overpass.txt`)
